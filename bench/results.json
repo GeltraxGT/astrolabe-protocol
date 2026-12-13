@@ -1,0 +1,321 @@
+{
+  "policies": [
+    "digital",
+    "astrolabe",
+    "astrolabe_fine",
+    "astrolabe_lazy"
+  ],
+  "queries": 600,
+  "results": {
+    "equator": {
+      "astrolabe": {
+        "max_alt_error_deg": 0.02704380542711249,
+        "mean_alt_error_deg": 0.006788990155696997,
+        "mean_az_error_deg": 0.012526380090614759,
+        "mean_latency_ticks": 1.0377166666666666,
+        "plate_builds": 1.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 622.63,
+        "within_half_degree": 1.0
+      },
+      "astrolabe_fine": {
+        "max_alt_error_deg": 0.0066767103718675,
+        "mean_alt_error_deg": 0.001630950806319937,
+        "mean_az_error_deg": 0.003033385214434538,
+        "mean_latency_ticks": 1.1474166666666668,
+        "plate_builds": 1.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 688.45,
+        "within_half_degree": 1.0
+      },
+      "astrolabe_lazy": {
+        "max_alt_error_deg": 0.02704380542711249,
+        "mean_alt_error_deg": 0.006788990155696997,
+        "mean_az_error_deg": 0.012526380090614759,
+        "mean_latency_ticks": 1.0377166666666666,
+        "plate_builds": 1.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 622.63,
+        "within_half_degree": 1.0
+      },
+      "digital": {
+        "max_alt_error_deg": 0.0,
+        "mean_alt_error_deg": 0.0,
+        "mean_az_error_deg": 0.0,
+        "mean_latency_ticks": 10.0,
+        "plate_builds": 0.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 6000.0,
+        "within_half_degree": 1.0
+      }
+    },
+    "frequent_switch": {
+      "astrolabe": {
+        "max_alt_error_deg": 0.027095580795137054,
+        "mean_alt_error_deg": 0.009103022031136679,
+        "mean_az_error_deg": 0.01451268958657557,
+        "mean_latency_ticks": 3.121916666666667,
+        "plate_builds": 5.0,
+        "swaps": 29.0,
+        "total_cost_ticks": 1873.15,
+        "within_half_degree": 1.0
+      },
+      "astrolabe_fine": {
+        "max_alt_error_deg": 0.0066988226571536025,
+        "mean_alt_error_deg": 0.002230773305357525,
+        "mean_az_error_deg": 0.0035182129155364285,
+        "mean_latency_ticks": 6.087083333333333,
+        "plate_builds": 5.0,
+        "swaps": 29.0,
+        "total_cost_ticks": 3652.25,
+        "within_half_degree": 1.0
+      },
+      "astrolabe_lazy": {
+        "max_alt_error_deg": 11.495036178432851,
+        "mean_alt_error_deg": 2.000420574935809,
+        "mean_az_error_deg": 2.3213413211489153,
+        "mean_latency_ticks": 2.246483333333333,
+        "plate_builds": 3.0,
+        "swaps": 17.0,
+        "total_cost_ticks": 1347.8899999999999,
+        "within_half_degree": 0.6016666666666667
+      },
+      "digital": {
+        "max_alt_error_deg": 0.0,
+        "mean_alt_error_deg": 0.0,
+        "mean_az_error_deg": 0.0,
+        "mean_latency_ticks": 10.0,
+        "plate_builds": 0.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 6000.0,
+        "within_half_degree": 1.0
+      }
+    },
+    "occasional_travel": {
+      "astrolabe": {
+        "max_alt_error_deg": 0.027220740033878067,
+        "mean_alt_error_deg": 0.008362071922701943,
+        "mean_az_error_deg": 0.015697690389246045,
+        "mean_latency_ticks": 1.3508666666666667,
+        "plate_builds": 4.0,
+        "swaps": 3.0,
+        "total_cost_ticks": 810.52,
+        "within_half_degree": 1.0
+      },
+      "astrolabe_fine": {
+        "max_alt_error_deg": 0.00668306203818112,
+        "mean_alt_error_deg": 0.0020961578638260376,
+        "mean_az_error_deg": 0.003890315331493679,
+        "mean_latency_ticks": 2.039666666666667,
+        "plate_builds": 4.0,
+        "swaps": 3.0,
+        "total_cost_ticks": 1223.8000000000002,
+        "within_half_degree": 1.0
+      },
+      "astrolabe_lazy": {
+        "max_alt_error_deg": 11.494664758969027,
+        "mean_alt_error_deg": 2.468105639407241,
+        "mean_az_error_deg": 3.6160454368895643,
+        "mean_latency_ticks": 1.1421,
+        "plate_builds": 2.0,
+        "swaps": 1.0,
+        "total_cost_ticks": 685.26,
+        "within_half_degree": 0.5013333333333334
+      },
+      "digital": {
+        "max_alt_error_deg": 0.0,
+        "mean_alt_error_deg": 0.0,
+        "mean_az_error_deg": 0.0,
+        "mean_latency_ticks": 10.0,
+        "plate_builds": 0.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 6000.0,
+        "within_half_degree": 1.0
+      }
+    },
+    "polar": {
+      "astrolabe": {
+        "max_alt_error_deg": 0.027465497481348678,
+        "mean_alt_error_deg": 0.011471770006347646,
+        "mean_az_error_deg": 0.0022098392012473893,
+        "mean_latency_ticks": 1.0377166666666666,
+        "plate_builds": 1.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 622.63,
+        "within_half_degree": 1.0
+      },
+      "astrolabe_fine": {
+        "max_alt_error_deg": 0.006818102883148924,
+        "mean_alt_error_deg": 0.0028946120579051477,
+        "mean_az_error_deg": 0.0005614412830136431,
+        "mean_latency_ticks": 1.1474166666666668,
+        "plate_builds": 1.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 688.45,
+        "within_half_degree": 1.0
+      },
+      "astrolabe_lazy": {
+        "max_alt_error_deg": 0.027465497481348678,
+        "mean_alt_error_deg": 0.011471770006347646,
+        "mean_az_error_deg": 0.0022098392012473893,
+        "mean_latency_ticks": 1.0377166666666666,
+        "plate_builds": 1.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 622.63,
+        "within_half_degree": 1.0
+      },
+      "digital": {
+        "max_alt_error_deg": 0.0,
+        "mean_alt_error_deg": 0.0,
+        "mean_az_error_deg": 0.0,
+        "mean_latency_ticks": 10.0,
+        "plate_builds": 0.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 6000.0,
+        "within_half_degree": 1.0
+      }
+    },
+    "rapid_switch": {
+      "astrolabe": {
+        "max_alt_error_deg": 0.02671722294248611,
+        "mean_alt_error_deg": 0.00919382249820442,
+        "mean_az_error_deg": 0.014982976745343967,
+        "mean_latency_ticks": 41.00876666666667,
+        "plate_builds": 2.0,
+        "swaps": 599.0,
+        "total_cost_ticks": 24605.260000000002,
+        "within_half_degree": 1.0
+      },
+      "astrolabe_fine": {
+        "max_alt_error_deg": 0.006717793560333174,
+        "mean_alt_error_deg": 0.002282197069594171,
+        "mean_az_error_deg": 0.0035701230108327814,
+        "mean_latency_ticks": 91.14483333333334,
+        "plate_builds": 2.0,
+        "swaps": 599.0,
+        "total_cost_ticks": 54686.9,
+        "within_half_degree": 1.0
+      },
+      "astrolabe_lazy": {
+        "max_alt_error_deg": 11.502878305263355,
+        "mean_alt_error_deg": 3.4655479097200703,
+        "mean_az_error_deg": 4.558281098360327,
+        "mean_latency_ticks": 1.0377166666666666,
+        "plate_builds": 1.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 622.63,
+        "within_half_degree": 0.5003333333333334
+      },
+      "digital": {
+        "max_alt_error_deg": 0.0,
+        "mean_alt_error_deg": 0.0,
+        "mean_az_error_deg": 0.0,
+        "mean_latency_ticks": 10.0,
+        "plate_builds": 0.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 6000.0,
+        "within_half_degree": 1.0
+      }
+    },
+    "single_latitude": {
+      "astrolabe": {
+        "max_alt_error_deg": 0.02702291572751526,
+        "mean_alt_error_deg": 0.008424568649197816,
+        "mean_az_error_deg": 0.016624331257269677,
+        "mean_latency_ticks": 1.0377166666666666,
+        "plate_builds": 1.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 622.63,
+        "within_half_degree": 1.0
+      },
+      "astrolabe_fine": {
+        "max_alt_error_deg": 0.006703941374447098,
+        "mean_alt_error_deg": 0.002092676300479181,
+        "mean_az_error_deg": 0.004262562332425472,
+        "mean_latency_ticks": 1.1474166666666668,
+        "plate_builds": 1.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 688.45,
+        "within_half_degree": 1.0
+      },
+      "astrolabe_lazy": {
+        "max_alt_error_deg": 0.02702291572751526,
+        "mean_alt_error_deg": 0.008424568649197816,
+        "mean_az_error_deg": 0.016624331257269677,
+        "mean_latency_ticks": 1.0377166666666666,
+        "plate_builds": 1.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 622.63,
+        "within_half_degree": 1.0
+      },
+      "digital": {
+        "max_alt_error_deg": 0.0,
+        "mean_alt_error_deg": 0.0,
+        "mean_az_error_deg": 0.0,
+        "mean_latency_ticks": 10.0,
+        "plate_builds": 0.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 6000.0,
+        "within_half_degree": 1.0
+      }
+    },
+    "star_field": {
+      "astrolabe": {
+        "max_alt_error_deg": 4.582457131905482,
+        "mean_alt_error_deg": 0.12706681499021227,
+        "mean_az_error_deg": 0.16480748294152417,
+        "mean_latency_ticks": 1.0377166666666666,
+        "plate_builds": 1.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 622.63,
+        "within_half_degree": 0.9383333333333332
+      },
+      "astrolabe_fine": {
+        "max_alt_error_deg": 4.586890934092166,
+        "mean_alt_error_deg": 0.12166524457888332,
+        "mean_az_error_deg": 0.15473538099028258,
+        "mean_latency_ticks": 1.1474166666666668,
+        "plate_builds": 1.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 688.45,
+        "within_half_degree": 0.9383333333333332
+      },
+      "astrolabe_lazy": {
+        "max_alt_error_deg": 4.582457131905482,
+        "mean_alt_error_deg": 0.12706681499021227,
+        "mean_az_error_deg": 0.16480748294152417,
+        "mean_latency_ticks": 1.0377166666666666,
+        "plate_builds": 1.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 622.63,
+        "within_half_degree": 0.9383333333333332
+      },
+      "digital": {
+        "max_alt_error_deg": 0.0,
+        "mean_alt_error_deg": 0.0,
+        "mean_az_error_deg": 0.0,
+        "mean_latency_ticks": 10.0,
+        "plate_builds": 0.0,
+        "swaps": 0.0,
+        "total_cost_ticks": 6000.0,
+        "within_half_degree": 1.0
+      }
+    }
+  },
+  "scenarios": [
+    "single_latitude",
+    "occasional_travel",
+    "frequent_switch",
+    "rapid_switch",
+    "equator",
+    "polar",
+    "star_field"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}
