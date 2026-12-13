@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""Astrolabe Protocol command-line interface (Slice B).
+
+Usage:
+    astrolabe demo
+    astrolabe bench
+    astrolabe sim <policy> <scenario> [--seed N] [--queries N]
+
+Exit codes:
+    0  success
+    2  usage error, or refusal because astrolabe.core is absent
+       (this CLI never fabricates metrics without the core)
+    1  runtime failure (e.g. unknown policy/scenario rejected by core)
+
+Policies:  digital, astrolabe, astrolabe_fine, astrolabe_lazy
+Scenarios: single_latitude, occasional_travel, frequent_switch,
+           rapid_switch, equator, polar, star_field
+"""
+
+import importlib
+import importlib.util
+import json
+import os
+import sys
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+USAGE = """\
+usage: astrolabe <command> [arguments]
+
+commands:
+  demo                                short demonstration run
+  bench                               run benchmark, write bench/results.json
+  sim <policy> <scenario> [--seed N] [--queries N]
+                                      print simulation metrics as JSON
+
+policies:  digital, astrolabe, astrolabe_fine, astrolabe_lazy
+scenarios: single_latitude, occasional_travel, frequent_switch,
+           rapid_switch, equator, polar, star_field
+
+exit codes: 0 success, 2 usage error / core absent (refusal),
+            1 runtime failure
+"""
+
+
+class CoreAbsent(Exception):
+    """Raised when astrolabe.core cannot be imported."""
+
+
+def load_core():
+    if REPO_ROOT not in sys.path:
+        sys.path.insert(0, REPO_ROOT)
+    try:
+        return importlib.import_module("astrolabe.core")
+    except ModuleNotFoundError as exc:
+        if exc.name and exc.name.split(".")[0] == "astrolabe":
+            raise CoreAbsent(str(exc)) from exc
+        raise
+
+
+def require_core():
+    """Return the core module, or raise CoreAbsent / propagate errors."""
+    core = load_core()
+    return core
+
+
+def cmd_demo(core):
+    run_simulation = getattr(core, "run_simulation", None)
+    if not callable(run_simulation):
+        print("error: astrolabe.core has no run_simulation; refusing "
+              "to fabricate a demo", file=sys.stderr)
+        return 2
+    print("Astrolabe Protocol demo (simulation; digital is exact, "
+          "plates trade accuracy for modelled latency)")
+    for policy in ("digital", "astrolabe", "astrolabe_fine",
+                   "astrolabe_lazy"):
+        try:
+            metrics = run_simulation(policy, "single_latitude")
+        except Exception as exc:
+            print(f"error: demo simulation failed for {policy}: {exc}",
+                  file=sys.stderr)
+            return 1
+        print(
+            "{policy:<15} scenario={scenario} queries={queries} "
+            "mean_alt_error_deg={mean_alt_error_deg} "
+            "within_half_degree={within_half_degree} "
+            "mean_latency_ticks={mean_latency_ticks} "
+            "swaps={swaps} plate_builds={plate_builds}".format(
+                policy=metrics.get("policy", policy),
+                scenario=metrics.get("scenario", "single_latitude"),
+                queries=metrics.get("queries", "?"),
+                mean_alt_error_deg=metrics.get("mean_alt_error_deg", "?"),
+                within_half_degree=metrics.get("within_half_degree", "?"),
+                mean_latency_ticks=metrics.get("mean_latency_ticks", "?"),
+                swaps=metrics.get("swaps", "?"),
+                plate_builds=metrics.get("plate_builds", "?"),
+            )
+        )
+    print("Try: astrolabe sim astrolabe rapid_switch")
+    print("     astrolabe bench   (writes bench/results.json)")
+    return 0
+
+
+def cmd_bench():
+    """Delegate to bench/bench.py so there is one benchmark writer."""
+    bench_path = os.path.join(REPO_ROOT, "bench", "bench.py")
+    spec = importlib.util.spec_from_file_location("astrolabe_bench",
+                                                  bench_path)
+    if spec is None or spec.loader is None:
+        print(f"error: cannot load {bench_path}", file=sys.stderr)
+        return 1
+    module = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(module)
+    except Exception as exc:
+        print(f"error: cannot load bench/bench.py: {exc}",
+              file=sys.stderr)
+        return 1
+    return module.main([])
+
+
+def cmd_sim(core, args):
+    positional = []
+    seed = 42
+    queries = 600
+    i = 0
+    while i < len(args):
+        arg = args[i]
+        if arg in ("--seed", "--queries"):
+            if i + 1 >= len(args):
+                print(f"error: {arg} requires a value", file=sys.stderr)
+                print(USAGE, file=sys.stderr)
+                return 2
+            try:
+                value = int(args[i + 1])
+            except ValueError:
+                print(f"error: {arg} value must be an integer: "
+                      f"{args[i + 1]!r}", file=sys.stderr)
+                return 2
+            if arg == "--seed":
+                seed = value
+            else:
+                queries = value
+            i += 2
+        elif arg.startswith("--seed=") or arg.startswith("--queries="):
+            name, _, raw = arg.partition("=")
+            try:
+                value = int(raw)
+            except ValueError:
+                print(f"error: {name} value must be an integer: {raw!r}",
+                      file=sys.stderr)
+                return 2
+            if name == "--seed":
+                seed = value
+            else:
+                queries = value
+            i += 1
+        elif arg.startswith("-"):
+            print(f"error: unknown option: {arg}", file=sys.stderr)
+            print(USAGE, file=sys.stderr)
+            return 2
+        else:
+            positional.append(arg)
+            i += 1
+
+    if len(positional) != 2:
+        print("error: sim requires exactly <policy> <scenario>",
+              file=sys.stderr)
+        print(USAGE, file=sys.stderr)
+        return 2
+    if queries <= 0:
+        print("error: --queries must be positive", file=sys.stderr)
+        return 2
+    policy, scenario = positional
+
+    run_simulation = getattr(core, "run_simulation", None)
+    if not callable(run_simulation):
+        print("error: astrolabe.core has no run_simulation; refusing "
+              "to fabricate metrics", file=sys.stderr)
+        return 2
+    try:
+        metrics = run_simulation(policy, scenario, seed=seed,
+                                 queries=queries)
+    except ValueError as exc:
+        # Unknown policy/scenario (or invalid parameter) from the core.
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    except Exception as exc:
+        print(f"error: simulation failed: {exc}", file=sys.stderr)
+        return 1
+
+    if not isinstance(metrics, dict):
+        print("error: run_simulation returned a malformed result "
+              f"({type(metrics).__name__})", file=sys.stderr)
+        return 1
+    try:
+        print(json.dumps(metrics, indent=2, sort_keys=True))
+    except (TypeError, ValueError) as exc:
+        print(f"error: metrics are not JSON-serialisable: {exc}",
+              file=sys.stderr)
+        return 1
+    return 0
+
+
+def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
+    if not argv:
+        print(USAGE, file=sys.stderr)
+        return 2
+    command, args = argv[0], argv[1:]
+    if command in ("-h", "--help", "help"):
+        print(USAGE)
+        return 0
+    if command not in ("demo", "bench", "sim"):
+        print(f"error: unknown command: {command}", file=sys.stderr)
+        print(USAGE, file=sys.stderr)
+        return 2
+    if command in ("demo", "bench") and args:
+        print(f"error: {command} takes no arguments", file=sys.stderr)
+        print(USAGE, file=sys.stderr)
+        return 2
+
+    if command == "bench":
+        # bench/bench.py owns the refusal contract (exit 2, no file).
+        return cmd_bench()
+
+    try:
+        core = require_core()
+    except CoreAbsent:
+        print("error: astrolabe.core is absent; refusing to fabricate "
+              "metrics", file=sys.stderr)
+        return 2
+    except Exception as exc:
+        print(f"error: core import failed: {exc}", file=sys.stderr)
+        return 1
+
+    if command == "demo":
+        return cmd_demo(core)
+    return cmd_sim(core, args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
