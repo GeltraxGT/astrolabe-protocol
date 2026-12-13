@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astrolabe Protocol — analog plates vs digital trig</title>
+<meta name="description" content="In-browser simulation of an astrolabe: a rotating rete over latitude plates, traded against live digital computation.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="kicker">Research toy · in-browser simulation</p>
+  <h1>Astrolabe Protocol</h1>
+  <p class="lede">A brass computer: a rotating <em>rete</em> of star pointers over a
+  latitude plate (<em>tympan</em>) engraved with almucantar circles. The plate is a
+  precomputed table — reading it is cheap, but it is only exact for one latitude,
+  and swapping plates when you travel costs. Digital trig is exact every time and
+  pays full price every query. This page runs that trade-off in miniature.</p>
+  <p class="honest">Honest limits: digital always wins on accuracy. The plate's win
+  is only in this invented latency-tick model, and swaps erase it when latitude
+  changes often. Numbers here are a miniature model, not bench results — the
+  repository benchmark is authoritative.</p>
+</header>
+
+<main>
+  <section class="stage" aria-label="Astrolabe instrument">
+    <div id="loading" role="status">Engraving the plate…</div>
+    <canvas id="astrolabe" width="560" height="560" tabindex="0"
+      aria-label="Canvas astrolabe. Use left and right arrow keys to rotate the rete (hour angle), up and down arrows to change declination."></canvas>
+    <p class="caption" id="reading" aria-live="polite">—</p>
+  </section>
+
+  <section class="panel" aria-label="Controls and counters">
+    <fieldset>
+      <legend>Policy</legend>
+      <label><input type="radio" name="policy" value="digital"> Digital — exact trig, 10 ticks a query</label>
+      <label><input type="radio" name="policy" value="astrolabe" checked> Astrolabe — plate lookup, swap on travel</label>
+      <label><input type="radio" name="policy" value="lazy"> Lazy astrolabe — swap only if latitude moved 15° or more</label>
+    </fieldset>
+
+    <label class="field">True latitude (where you are)
+      <select id="latitude">
+        <option value="-50">50° S</option>
+        <option value="-25">25° S</option>
+        <option value="0">Equator 0°</option>
+        <option value="25">25° N</option>
+        <option value="40" selected>40° N</option>
+        <option value="55">55° N</option>
+        <option value="70">70° N</option>
+      </select>
+    </label>
+    <p class="note" id="plate-note">Plate in the instrument: 40° N.</p>
+
+    <label class="field">Hour angle <span id="ha-val">-30°</span>
+      <input id="hour-angle" type="range" min="-180" max="180" step="1" value="-30">
+    </label>
+    <label class="field">Declination <span id="dec-val">20°</span>
+      <input id="declination" type="range" min="-75" max="75" step="1" value="20">
+    </label>
+
+    <div class="row">
+      <button id="query" type="button">Take a reading (1 query)</button>
+      <button id="run" type="button">Run 100 readings</button>
+      <button id="rotate" type="button" aria-pressed="false">Rotate rete</button>
+      <button id="reset" type="button">Reset counters</button>
+    </div>
+
+    <h2>Counters</h2>
+    <dl class="counters">
+      <div><dt>Queries taken</dt><dd id="c-queries">0</dd></div>
+      <div><dt>Mean altitude error</dt><dd id="c-mean-err">0.000 degrees</dd></div>
+      <div><dt>Worst altitude error</dt><dd id="c-max-err">0.000 degrees</dd></div>
+      <div><dt>Mean latency</dt><dd id="c-latency">0.0 ticks per query</dd></div>
+      <div><dt>Total cost</dt><dd id="c-total">0 ticks</dd></div>
+      <div><dt>Plate swaps</dt><dd id="c-swaps">0 swaps</dd></div>
+      <div><dt>Plates built</dt><dd id="c-builds">0 plates</dd></div>
+    </dl>
+    <p class="note">Cost model (invented constants, same as the contract): digital
+    query 10 ticks, plate lookup 1 tick, plate swap 40 ticks, building a plate
+    costs its grid nodes ÷ 100, charged once per latitude. Errors are measured
+    against exact trig at the <em>true</em> latitude — a lazy plate read at the
+    wrong latitude pays in accuracy, exactly as a traveller would.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Keyboard: focus the astrolabe, ←/→ rotate the rete, ↑/↓ change declination.
+  Animation respects <code>prefers-reduced-motion</code>. No external resources;
+  everything on this page is computed locally in your browser.</p>
+</footer>
+<script src="astrolabe.js"></script>
+</body>
+</html>
